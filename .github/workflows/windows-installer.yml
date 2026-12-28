@@ -1,3 +1,4 @@
+
 name: Build Windows Installer
 
 on:
@@ -15,6 +16,7 @@ permissions:
 jobs:
   build-windows:
     runs-on: windows-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -25,12 +27,15 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
+        working-directory: aegis-security-pro
         run: npm install
 
       - name: Build application
+        working-directory: aegis-security-pro
         run: npm run build
 
       - name: Create NSIS installer
+        working-directory: aegis-security-pro
         run: npx electron-builder --win nsis --x64
 
       - name: Upload installer artifact
